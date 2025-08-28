@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Galaxy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      font-size: 24px;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #6a11cb;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #2575fc;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .nft-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .nft-card img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🚀 NFT Galaxy 🌌
+  </header>
+
+  <button id="connectWallet">🔗 Connect Wallet</button>
+  <p id="walletAddress">Wallet: Not connected</p>
+
+  <h2>🖼️ Upload Your NFT</h2>
+  <input type="file" id="upload" accept="image/*">
+  <button onclick="addNFT()">Add to Gallery</button>
+
+  <h2>🌠 NFT Gallery</h2>
+  <div class="gallery" id="gallery"></div>
+
+  <script>
+    // --- Connect Wallet (Web3 Basic) ---
+    const connectBtn = document.getElementById("connectWallet");
+    const walletText = document.getElementById("walletAddress");
+
+    connectBtn.addEventListener("click", async () => {
+      if (window.ethereum) {
+        try {
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          walletText.textContent = "Wallet: " + accounts[0];
+        } catch (error) {
+          walletText.textContent = "❌ Connection rejected!";
+        }
+      } else {
+        alert("No Web3 wallet found! (Install MetaMask / Trust Wallet)");
+      }
+    });
+
+    // --- Add NFT to Gallery ---
+    function addNFT() {
+      const fileInput = document.getElementById("upload");
+      const gallery = document.getElementById("gallery");
+
+      if (fileInput.files.length === 0) {
+        alert("Please upload an image first!");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        const card = document.createElement("div");
+        card.classList.add("nft-card");
+
+        const img = document.createElement("img");
+        img.src = e.target.result;
+
+        const title = document.createElement("p");
+        title.textContent = "NFT Galaxy #" + (gallery.children.length + 1);
+
+        card.appendChild(img);
+        card.appendChild(title);
+        gallery.appendChild(card);
+      };
+
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
